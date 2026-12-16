@@ -32,7 +32,7 @@
         attemptsMsg.textContent = "Login successful!";
       } else {
         attempts++;
-        errorMsg.textContent = "Invalid credential";
+        errorMsg.textContent = "Invalid credential.";
         attemptsMsg.textContent = "Attempts left: " + (maxAttempts - attempts);
 
         if (attempts >= maxAttempts) {
