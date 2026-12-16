@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <form id="loginForm">
+    <label for="username">Username</label>
+    <input type="text" id="username"><br><br>
+    
+    <label for="password">Password</label>
+    <input type="password" id="password"><br><br>
+    
+    <button type="submit" id="loginBtn">Login</button>
+  </form>
+
+  <p id="errorMessage"></p>
+  <p id="attemptsMsg"></p>
+
+  <script>
+    let attempts = 0;
+    const maxAttempts = 5;
+
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const errorMsg = document.getElementById("errorMessage");
+      const attemptsMsg = document.getElementById("attemptsMsg");
+      const loginBtn = document.getElementById("loginBtn");
+
+      if (username === "Sir Nico" && password === "gwapo ako") {
+        errorMsg.textContent = "";
+        attemptsMsg.textContent = "Login successful!";
+      } else {
+        attempts++;
+        errorMsg.textContent = "Invalid credential";
+        attemptsMsg.textContent = "Attempts left: " + (maxAttempts - attempts);
+
+        if (attempts >= maxAttempts) {
+          loginBtn.disabled = true;
+        }
+      }
+    });
+    ipt>
+</body>
+</html>
+
